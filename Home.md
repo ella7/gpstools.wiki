@@ -1,6 +1,11 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
 
+
+
+# Work Log
+Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
 ### 30 Nov 2019
 * Create new branch of ella7/console-command for development 
 * Compose ella7/console-command into this project
@@ -8,8 +13,6 @@ Intent for a given working session. Intended to be very short term items.
   * add interaction-level flag which takes three modes: none, missing_only, all
   * add functionality that respects that flag and ask user for values for options accordingly
 
-# Work Log
-Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 ### 29 Nov 2019
 * Create new github repo and empty symfony project
 * Will work on master branch until there's a stable version and will then branch and version master
