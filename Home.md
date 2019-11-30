@@ -24,4 +24,5 @@ $ git push --force
 
 # ToDo
 Longer term list of things that need to get done.
-* Learn about GitHub's built in project management features. I believe most of this file would be better placed within the "Projects" tab. A wiki will do for now. 
+* Learn about GitHub's built in project management features. I believe most of this file would be better placed within the "Projects" tab. A wiki will do for now.
+* There has to be a way to access the actual InputOption object after it's been created - if so, I should be able to automate more of setOptionInteractively(). 
