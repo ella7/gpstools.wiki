@@ -6,6 +6,11 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+### 04 Sep 2021
+It's obviously been a while. So long that I'm currently unsure of where the most recent tools are for manipulating GPS files. I believe the most recent work is associated with editing files for the treadmill, but I'm unsure. At this point, I almost feel like I need to start over - again. I'm using Symfony 5 in other projects, and at a minimum, would like to update to the same here. This project is still using ella7/console-command. I don't remember for sure, but I think the need for that is obviated in Symfony 5, or at least I don't think it's backward compatible. 
+
+The next step needs to be one of planning and organization. Not sure there's a working copy of anything anywhere right now. Not good. 
+
 ### 30 Nov 2019
 * Create new branch of ella7/console-command for development 
 * Compose ella7/console-command into this project
