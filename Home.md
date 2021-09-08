@@ -1,10 +1,14 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-
-
+* Delete all files from repo
+* Create new Symfony project
+* Commit new files
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 08 Sep 2021
+** Starting over. It's been too long, and there's not much in src anyway. I'm going to delete all files from the repo and start over. **
 
 ### 04 Sep 2021
 It's obviously been a while. So long that I'm currently unsure of where the most recent tools are for manipulating GPS files. I believe the most recent work is associated with editing files for the treadmill, but I'm unsure. At this point, I almost feel like I need to start over - again. I'm using Symfony 5 in other projects, and at a minimum, would like to update to the same here. This project is still using ella7/console-command. I don't remember for sure, but I think the need for that is obviated in Symfony 5, or at least I don't think it's backward compatible. 
