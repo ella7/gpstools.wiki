@@ -1,7 +1,9 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* create hello world command
+* [create hello world command](https://github.com/ella7/gpstools/commit/aee3ceba419bd0c87df6d26e1f3f544ed65d2989)
+* refresh memory on console command in Symfony 5
 * find most up-to-date versions of the key models and factories and add them to the project
+  * the only copy I could find was in ~/Sites/gpstools.ella7.com 
 * create a command to read a .fit file and output a GPX version of the activity
 
 # Work Log
