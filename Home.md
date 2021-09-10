@@ -1,13 +1,17 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* [create hello world command](https://github.com/ella7/gpstools/commit/aee3ceba419bd0c87df6d26e1f3f544ed65d2989)
-* refresh memory on console command in Symfony 5
-* find most up-to-date versions of the key models and factories and add them to the project
-  * the only copy I could find was in ~/Sites/gpstools.ella7.com 
+* repeat ella7/console-command work from two years ago
+  * create a new branch for console-command that's intended for Symfony 5
 * create a command to read a .fit file and output a GPX version of the activity
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 10 Sep 2021
+* [create hello world command](https://github.com/ella7/gpstools/commit/aee3ceba419bd0c87df6d26e1f3f544ed65d2989)
+* refresh memory on console command in Symfony 5
+* find most up-to-date versions of the key models and factories and add them to the project
+  * the only copy I could find was in ~/Sites/gpstools.ella7.com
 
 ### 08 Sep 2021
 **Starting over. It's been too long, and there's not much in src anyway. I'm going to delete all files from the repo and start over.**
