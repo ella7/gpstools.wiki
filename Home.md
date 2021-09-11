@@ -1,11 +1,14 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* repeat ella7/console-command work from two years ago
-  * create a new branch for console-command that's intended for Symfony 5
 * create a command to read a .fit file and output a GPX version of the activity
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 11 Sep 2021
+* create new ella7/console-command to work with Symfony 5
+* update TestCommand to use the new InteractiveOptionCommand
+* update README for ella7/console-command to show basic install and usage
 
 ### 10 Sep 2021
 * Create a tag to archive the older version in case it's needed for another project, but continue development on dev (the dev branch of `ella7/console-command` seems to be the one where most up-to-date code resides 
