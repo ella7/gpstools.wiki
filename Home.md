@@ -5,6 +5,10 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+### 12 Sep 2021
+* using `config/services.yaml` to set configuration parameters and inject them into constructors for `App\Service\FITParser`
+* added the latest FitCSVTool jar to the app's bin directory - not 100% settled on best place to keep this, but seems reasonable for now
+
 ### 11 Sep 2021
 * create new ella7/console-command to work with Symfony 5
 * update TestCommand to use the new InteractiveOptionCommand
