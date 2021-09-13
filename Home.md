@@ -8,6 +8,8 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 ### 12 Sep 2021
 * using `config/services.yaml` to set configuration parameters and inject them into constructors for `App\Service\FITParser`
 * added the latest FitCSVTool jar to the app's bin directory - not 100% settled on best place to keep this, but seems reasonable for now
+* ported GPSTrack, GPSTrackPoint, GPSCoord, and GPSLap to the project
+* ported enough of GPSTrackFactory to get a working version up and running - see [last of today's commits](https://github.com/ella7/gpstools/commit/95afe730ca75e3473a30a8c031d3a9b941def92b) 
 
 ### 11 Sep 2021
 * create new ella7/console-command to work with Symfony 5
