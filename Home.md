@@ -1,9 +1,14 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* create a command to read a .fit file and output a GPX version of the activity
+
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 18 Sep 2021
+* create a command to read a .fit file and output a GPX version of the activity* added Twig to the project with `composer require template` command
+  * moved old Twig templates into this new project
+  * created a Fit2GPX command that takes a FIT file as input and creates a GPX file in the same directory - this would overwrite any files that already exist. Lots of room for additional options (like overwrite or not, allow specification of output file path, type of GPX, etc.)
 
 ### 12 Sep 2021
 * using `config/services.yaml` to set configuration parameters and inject them into constructors for `App\Service\FITParser`
