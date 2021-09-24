@@ -1,6 +1,5 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Use FitCSVTool to translate from FIT to CSV, back to FIT, and then again to CSV and compare the results. 
 * Create generic FITMessage class 
 * Read all rows from a CSV FIT file (a CSV representation of the FIT file as produced by FitCSVTool.jar) into memory in the form of an array of message objects
 * Write an array of message objects back to a CSV file
@@ -8,6 +7,12 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 23 Sep 2021
+* Use FitCSVTool to translate from FIT to CSV, back to FIT, and then again to CSV and compare the results:
+  * If you use the -u flag to remove all unknown fields when first going from .fit -> .csv, you can subsequently go from .csv -> .fit -> .csv -> .fit without introducing any change. More accurately, this was the case for the one file for which I tested this use case. It's possible this is not always true. 
+  * Created a testing account in Strava so I have a place to upload created .fit files for some level of external validation. 
+
 
 ### 20 Sep 2021
 * Set GPSTrack properties dynamically from a map of properties to FIT session data (see commit from this date for more info)
