@@ -1,9 +1,16 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-
+* Use FitCSVTool to translate from FIT to CSV, back to FIT, and then again to CSV and compare the results. 
+* Create generic FITMessage class 
+* Read all rows from a CSV FIT file (a CSV representation of the FIT file as produced by FitCSVTool.jar) into memory in the form of an array of message objects
+* Write an array of message objects back to a CSV file
+* Read newly written file back into memory and compare with the original. 
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 20 Sep 2021
+* Set GPSTrack properties dynamically from a map of properties to FIT session data (see commit from this date for more info)
 
 ### 18 Sep 2021
 * create a command to read a .fit file and output a GPX version of the activity
