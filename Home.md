@@ -7,6 +7,9 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+### 26 Sep 2021
+* I've had a hard time deciding where to put the functionality that takes a row of csv and turns it into a `FIT\Message`
+  * For now I'll split the difference: the `Fit\Message` class will get an initFromArray function, but the `FITParser` will convert the csv array just enough to match the required array structure. I think it's a reasonable compromise until I have a stronger reason to do one or the other. 
 
 ### 22 Sep 2021
 * Created beginnings of `FIT\Message` classes
