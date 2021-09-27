@@ -1,7 +1,5 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Create generic FITMessage class 
-* Read all rows from a CSV FIT file (a CSV representation of the FIT file as produced by FitCSVTool.jar) into memory in the form of an array of message objects
 * Write an array of message objects back to a CSV file
 * Read newly written file back into memory and compare with the original. 
 
@@ -10,6 +8,9 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 ### 26 Sep 2021
 * I've had a hard time deciding where to put the functionality that takes a row of csv and turns it into a `FIT\Message`
   * For now I'll split the difference: the `Fit\Message` class will get an initFromArray function, but the `FITParser` will convert the csv array just enough to match the required array structure. I think it's a reasonable compromise until I have a stronger reason to do one or the other. 
+* Now have working version of the following (likely with cleanup required):
+  * Create generic FITMessage class 
+  * Read all rows from a CSV FIT file (a CSV representation of the FIT file as produced by FitCSVTool.jar) into memory in the form of an array of message objects (only definition message objects for now)
 
 ### 22 Sep 2021
 * Created beginnings of `FIT\Message` classes
