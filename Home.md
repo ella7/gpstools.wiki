@@ -12,10 +12,8 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
   * The `file_id` definition message specifies a product field. 
   * The `file_id` data message, however, does not have a product field. This is because the `file_id:product` field has a subfield `garmin_product` that should be used if the field `manufacturer` has a raw_value of 1, 13, or 15. All of this needs to be handled in order to leverage the correct field definition.
  
-
-
-look up ref_num or whatever that is to see if we need it 
-
+**Field Definition Number or Field Number**
+* It does not look like I need to worry about field number for now. It appears this is all handled converting from .fit to .csv and vice-versa.
 
 ### 26 Sep 2021
 * I've had a hard time deciding where to put the functionality that takes a row of csv and turns it into a `FIT\Message`
