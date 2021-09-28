@@ -5,6 +5,18 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 28 Sep 2021
+**SUBFIELDS**
+* It turns out an understanding of subfields will be required. A field definition can state that the field has one or more subfields. Each subfield must have one or more reference fields which are effectively a set of rules to determine whether the main field definition should be used, or if a subfield definition should be used (from the [docs](https://developer.garmin.com/fit/protocol/) "Care must be taken to define reference field/value combinations that are unambiguous for each desired subfield"). This is a way to make dynamic fields. The first example I came across: 
+  * The `file_id` definition message specifies a product field. 
+  * The `file_id` data message, however, does not have a product field. This is because the `file_id:product` field has a subfield `garmin_product` that should be used if the field `manufacturer` has a raw_value of 1, 13, or 15. All of this needs to be handled in order to leverage the correct field definition.
+ 
+
+
+look up ref_num or whatever that is to see if we need it 
+
+
 ### 26 Sep 2021
 * I've had a hard time deciding where to put the functionality that takes a row of csv and turns it into a `FIT\Message`
   * For now I'll split the difference: the `Fit\Message` class will get an initFromArray function, but the `FITParser` will convert the csv array just enough to match the required array structure. I think it's a reasonable compromise until I have a stronger reason to do one or the other. 
