@@ -81,8 +81,8 @@ $ git branch --set-upstream-to=origin/master master
 $ git push --force
 ```
 
-# ToDo
-Longer term list of things that need to get done.
-* Create a more durable way to do interactive options (options that if not specified on the command line can be requested interactively)
+# ToDo and Questions
+Longer term list of things that need to be addressed
+* `\FIT\GlobalProfile::FIELD_TYPES` contain a list of values as an array where the key is the number and value is the member value (i.e.: 4 => 'activity'). This is perfect when given the number and the member value is needed, but inefficient when the member value is given and the number is needed (i.e.: I'm given 'activity' and I need to lookup the number 4). I think I will start referring to these as the raw_value and value as I believe this is what `python-fitparse` does and it seems to make sense. The question is this: should both value and raw_value always be stored or should only one be used and the other looked up as needed. If you only had to go from raw_value to value, lookups would be easy. Having to go the other way makes this more troublesome. For now, I'm going to add raw_value to the fields so that writing back to a FIT file doesn't require reverse translation.  
 * Learn about GitHub's built in project management features. I believe most of this file would be better placed within the "Projects" tab. A wiki will do for now.
 * There has to be a way to access the actual InputOption object after it's been created - if so, I should be able to automate more of setOptionInteractively(). 
