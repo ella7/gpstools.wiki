@@ -6,6 +6,15 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+
+### 5 Oct 2021
+* More on the handling of subfields:
+  * Because the name of a subfield and the name of the field will not match (when a subfield is being used), the idea of looking for a field definition based on the field_name provided in the data_message row does not make sense. 
+  * For example, Field 3 in a file_id message might be defined as a `product` field. The subsequent data row has `garmin_product` in Field 3, which is a subfield of `product`. 
+  * This leads me to believe that the index of the field in a fields array is critical as it is the only key between the subfield in the data row and the field definition in the definition row. 
+  * From today's commit message: When a field definition contains subfields, the message must be passed so that subfield reference fields can be evaluated against the message. These changes allow that to work. Would be more correct to get the dynamically created field definition and then ask it for units - future work.
+
+
 ### 28 Sep 2021
 **SUBFIELDS**
 * It turns out an understanding of subfields will be required. A field definition can state that the field has one or more subfields. Each subfield must have one or more reference fields which are effectively a set of rules to determine whether the main field definition should be used, or if a subfield definition should be used (from the [docs](https://developer.garmin.com/fit/protocol/) "Care must be taken to define reference field/value combinations that are unambiguous for each desired subfield"). This is a way to make dynamic fields. The first example I came across: 
