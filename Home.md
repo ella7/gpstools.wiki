@@ -1,7 +1,19 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
 * Write an array of message objects back to a CSV file
-* Read newly written file back into memory and compare with the original. 
+  * For a given data message field, get the appropriate field definition
+  * The `FieldDefinition` may contain `SubfieldDefinitions` and/or `ComponentDefinitions` whose properties should supersede those from the FieldDefinition. I will call the Definition that should actually be used, the "final" FieldDefinition.
+  * We need the ability to get this final FieldDefinition for any given field:
+    * Starting with the DefinitionMessage. DefinitionMessage::getFinalFieldDefinition
+      * *** IF *** we can assume that a DataMessage will never have a field_name 
+      * Is there a FieldDefinition for the given field_index?
+        * If so, does that FieldDefinition have Subfields we need to consider - ask the FieldDefinition for it's finalFieldDefinition
+        * If not, the field is a component or there's an error in the file
+          * We now need to ask each FieldDefinition for its finalFieldDefinition and then ask each finalFieldDefinition if it has a component matching the name we're seeking
+
+
+* Read newly written file back into memory and compare with the original.
+
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
