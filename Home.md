@@ -5,11 +5,11 @@ Intent for a given working session. Intended to be very short term items.
   * The `FieldDefinition` may contain `SubfieldDefinitions` and/or `ComponentDefinitions` whose properties should supersede those from the FieldDefinition. I will call the Definition that should actually be used, the "final" FieldDefinition.
   * We need the ability to get this final FieldDefinition for any given field:
     * Starting with the DefinitionMessage. DefinitionMessage::getFinalFieldDefinition
-      * *** IF *** we can assume that a DataMessage will never have a field_name 
       * Is there a FieldDefinition for the given field_index?
         * If so, does that FieldDefinition have Subfields we need to consider - ask the FieldDefinition for it's finalFieldDefinition
         * If not, the field is a component or there's an error in the file
           * We now need to ask each FieldDefinition for its finalFieldDefinition and then ask each finalFieldDefinition if it has a component matching the name we're seeking
+          * The problem is: some component fields expand into multiple fields of the same name. I don't know how common this is in practice, but it exists in the global profile. This means that for those cases, it is not possible to get the proper component definition from the data row. The bigger problem is that if a data row contains multiple fields with the same name, the structure of the message object won't work since the fields property (array) is indexed by the name of the field. This would result in only the last field with a given name in the message being stored (previous fields would be overwritten. Because this will be a significant refactoring, for now I am going to hack the global profile to get rid of duplicate components names and create an issue.  
 
 
 * Read newly written file back into memory and compare with the original.
