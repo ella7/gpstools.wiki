@@ -18,6 +18,25 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+### 7 Oct 2021
+**VERY IMPORTANT UPDATE**
+Major change of plans today. It's clear to me now that once the FitCSV tool has parsed the original fit file and created the CSV file, there's no use in trying to connect every data field with a field definition. More than that, it's not really possible. I'm going to get rid of functionality that attempted to get field definitions for data fields. This work is of course captured if I ever want to go back. The last commit prior to this change is [here](https://github.com/ella7/gpstools/commit/a7ac7a9785641d7d7959b302eb3142cb04bb7af7). 
+
+I'm going to:
+* Make DataMessages::fields an array of FieldData objects which will have name, value, and units. This means units will take up a lot of memory that isn't really needed (timestamps are always measured in seconds), but as we're dealing with reading and writing messages, I think this makes the most sense.
+
+### 6 Oct 2021
+This is less about what was done, and more about what I was trying to do:
+* Write an array of message objects back to a CSV file
+  * For a given data message field, get the appropriate field definition
+  * The `FieldDefinition` may contain `SubfieldDefinitions` and/or `ComponentDefinitions` whose properties should supersede those from the FieldDefinition. I will call the Definition that should actually be used, the "final" FieldDefinition.
+  * We need the ability to get this final FieldDefinition for any given field:
+    * Starting with the DefinitionMessage. DefinitionMessage::getFinalFieldDefinition
+      * Is there a FieldDefinition for the given field_index?
+        * If so, does that FieldDefinition have Subfields we need to consider - ask the FieldDefinition for it's finalFieldDefinition
+        * If not, the field is a component or there's an error in the file
+          * We now need to ask each FieldDefinition for its finalFieldDefinition and then ask each finalFieldDefinition if it has a component matching the name we're seeking
+          * The problem is: some component fields expand into multiple fields of the same name. I don't know how common this is in practice, but it exists in the global profile. This means that for those cases, it is not possible to get the proper component definition from the data row. The bigger problem is that if a data row contains multiple fields with the same name, the structure of the message object won't work since the fields property (array) is indexed by the name of the field. This would result in only the last field with a given name in the message being stored (previous fields would be overwritten. Because this will be a significant refactoring, for now I am going to hack the global profile to get rid of duplicate components names and create an [issue](https://github.com/ella7/gpstools/issues/3).  
 
 ### 5 Oct 2021
 * More on the handling of subfields:
