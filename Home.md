@@ -9,6 +9,7 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 
 ### 7 Oct 2021
 **VERY IMPORTANT UPDATE**
+
 Major change of plans today. It's clear to me now that once the FitCSV tool has parsed the original fit file and created the CSV file, there's no use in trying to connect every data field with a field definition. More than that, it's not really possible. I'm going to get rid of functionality that attempted to get field definitions for data fields. This work is of course captured if I ever want to go back. The last commit prior to this change is [here](https://github.com/ella7/gpstools/commit/a7ac7a9785641d7d7959b302eb3142cb04bb7af7). 
 
 Completed today:
