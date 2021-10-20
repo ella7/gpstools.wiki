@@ -1,11 +1,25 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Write an array of message objects back to a CSV file
-* Read newly written file back into memory and compare with the original.
+* Merge the AutoSettableProperties work into the dev branch
+* Rename the existing FITParser to FITCSVParser
+* Update it to use the new GlobalProfileAccessor
+* Split out the FitCSVTool controls from the FITCSVParser
+* Add tests for the existing functionality 
 
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 20 Oct 2021
+* Merge the AutoSettableProperties work into the dev branch
+* Spent a fair amount of time debugging Definition::addField(). The problem is I've changed and been inconsistent about the following:
+  * the index of the array has been the `$field->def_num` the `$field->name` and has also been unindexed. I need to make some clear decisions here. For now I'm going with unindexed and will evaluate how that impacts other parts of the code.
+
+### 19 Oct 2021
+I got very lazy about updating this work log. Significant progress has been made on two fronts: 
+* I finished code that successfully parsed and wrote back the Activity.csv file that's included with the FIT SDK (see commits on Oct 8th). 
+* I've have the major blocks of a parser which can read the binary FIT file without going through the intermediate CSV layer. These are on a dev branch. For the near future, I'll be working on the dev branch as I'm making bigger messier changes.
+* Also created the "AutoSettableProperties" Trait and changed the downstream classes to use this rather than repeating that code so frequently. I had tried to do this previously but gave up when it didn't easily work. On the second attempt I realized I was just making some very basic namespacing mistakes. 
 
 ### 7 Oct 2021
 **VERY IMPORTANT UPDATE**
