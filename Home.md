@@ -9,6 +9,15 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+### 21 Oct 2021
+* Moved the code responsible for executing the FITCSVTool into its own class (out of FITCSVParser). Added symfony/process to handle the execution (instead of exec()) and started basics tests.
+* Figured out how to access parameters from a unit test, but decided against using that for now. 
+```
+self::bootKernel();
+$container = static::getContainer();
+$param = $container->get('parameter_bag')->get('app.some_param');
+```
+
 ### 20 Oct 2021
 * Merge the AutoSettableProperties work into the dev branch
 * Spent a fair amount of time debugging Definition::addField(). The problem is I've changed and been inconsistent about the following:
