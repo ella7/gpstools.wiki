@@ -12,7 +12,7 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 ### 21 Oct 2021
 * Moved the code responsible for executing the FITCSVTool into its own class (out of FITCSVParser). Added symfony/process to handle the execution (instead of exec()) and started basics tests.
 * Figured out how to access parameters from a unit test, but decided against using that for now. 
-```
+```php
 self::bootKernel();
 $container = static::getContainer();
 $param = $container->get('parameter_bag')->get('app.some_param');
