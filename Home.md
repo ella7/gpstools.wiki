@@ -1,10 +1,9 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Merge the AutoSettableProperties work into the dev branch
-* Rename the existing FITParser to FITCSVParser
-* Update it to use the new GlobalProfileAccessor
+* Update FITCSVParser to use the new GlobalProfileAccessor (if it needs the GlobalProfile at all).
+* Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
 * Split out the FitCSVTool controls from the FITCSVParser
-* Add tests for the existing functionality 
+* Add tests for the existing functionality
 
 
 # Work Log
@@ -14,6 +13,8 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 * Merge the AutoSettableProperties work into the dev branch
 * Spent a fair amount of time debugging Definition::addField(). The problem is I've changed and been inconsistent about the following:
   * the index of the array has been the `$field->def_num` the `$field->name` and has also been unindexed. I need to make some clear decisions here. For now I'm going with unindexed and will evaluate how that impacts other parts of the code.
+* Rename the existing FITParser to FITCSVParser
+* Added some basic testing of FITCSVParser and fixed a lot of small things that broke along the way. All tests passing again. 
 
 ### 19 Oct 2021
 I got very lazy about updating this work log. Significant progress has been made on two fronts: 
