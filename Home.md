@@ -1,6 +1,5 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Update FITCSVParser to use the new GlobalProfileAccessor (if it needs the GlobalProfile at all).
 * Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
 * Split out the FitCSVTool controls from the FITCSVParser
 * Add tests for the existing functionality
@@ -8,6 +7,10 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 21 Oct 2021
+* Removed references to GlobalProfile from FITCSVParser
+* Added basic testing for GPSTrackFactory
 
 ### 21 Oct 2021
 * Moved the code responsible for executing the FITCSVTool into its own class (out of FITCSVParser). Added symfony/process to handle the execution (instead of exec()) and started basics tests.
