@@ -1,12 +1,20 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
-* Split out the FitCSVTool controls from the FITCSVParser
-* Add tests for the existing functionality
+* Finish parsing of a data message
+* 
+* Future: 
+  * Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
+  * Split out the FitCSVTool controls from the FITCSVParser
+  * Add tests for the existing functionality
 
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 28 Oct 2021
+* Some cleanup on GenerateProfile including making it its own command
+* Added extract-elevation command
+* Significant changes to FITParser primarily around readDefinitionMessage - should be ready to start reading data records now
 
 ### 21 Oct 2021
 * Removed references to GlobalProfile from FITCSVParser
