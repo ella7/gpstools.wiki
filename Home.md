@@ -1,11 +1,7 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
 * Work through parsing all of the edge cases in a FIT file
-  * Make ParseFile return something - need to create a FIT\File class I think
-  * Create debug functionality that allows you to specify how many messages to read in.
-  * Make sure FITCSVWriter can write a FIT\File
-  * Create an application test that reads in n rows of a FIT file and writes those to a CSV file. 
-    * and then compares that CSV file with n rows of the expected CSV file. 
+  * see last work entry and pick up where left off
 
 * Future: 
   * Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
@@ -15,6 +11,14 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 31 Oct 2021
+* Started working through parsing all of the edge cases in a FIT file
+  * Created a FIT\File class and made ParseFile return a FIT\File
+  * Updated FITCSVWriter to write a FIT\File to CSV
+  * Created debug functionality that allows you to specify how many messages to read in.
+  * Created an application test that reads in n rows of a FIT file and writes those to a CSV file. 
+    * and then compares that CSV file with n rows of the expected CSV file - this fails currently for several reasons
 
 ### 29 Oct 2021
 * updated FITParserTest to test the reading of Definition records
