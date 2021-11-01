@@ -1,7 +1,12 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Finish parsing of a data message
-* 
+* Work through parsing all of the edge cases in a FIT file
+  * Make ParseFile return something - need to create a FIT\File class I think
+  * Create debug functionality that allows you to specify how many messages to read in.
+  * Make sure FITCSVWriter can write a FIT\File
+  * Create an application test that reads in n rows of a FIT file and writes those to a CSV file. 
+    * and then compares that CSV file with n rows of the expected CSV file. 
+
 * Future: 
   * Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
   * Split out the FitCSVTool controls from the FITCSVParser
