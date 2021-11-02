@@ -1,5 +1,7 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
+* update FITCSVParser so that it gets a complete DefinitionMessage when parsing the CSV file (rather than sparse version it creates today).
+* add setBaseType to Field and FieldType so that passing a base type array to this function will result in the creation of BaseType objects.
 * get rid of value and "number of empty feilds" tracking for FITCSVParser
 * create FieldType class
   * update how Field.type is used as a result
@@ -10,6 +12,8 @@ Intent for a given working session. Intended to be very short term items.
     * I'm struggling to come up with a solution I like for having a BaseType object rather than the array approach currently used. You can't define a constant as an array of objects. I think I'm going to leave the GlobalProfile class as is (just contains class constants) and the accessor class will be responsible for converting to objects.
   * add functions to FIT\Field to get number of values
   * update FITParser, FITCSVParser, and FITCSVWriter to leverage accordingly
+* Handle the "extra commas" issue for good - I believe the commas are a result of the following:
+  * I think the FitCSVTool treats definition rows as though they have a number of fields equal to the largest number of fields for any record (data or definition) of that type in the file. If we can get and store that number for each record type, we can write the right number of extra commas to match what FitCSVTool does. 
 * Work through parsing all of the edge cases in a FIT file
   * see last work entry and pick up where left off
 
