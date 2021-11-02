@@ -1,5 +1,9 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
+* get rid of value and "number of empty feilds" tracking for FITCSVParser
+* create FieldType class
+  * update how Field.type is used as a result
+  * Field.type can be a FieldType or a BaseType. Perhaps they can use the same interface?
 * Handle multiple values per field
   * make base_type a class
   * add size to base_type
@@ -17,6 +21,13 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 02 Nov 2021
+* Added ability to retrieve a field definition by message and field names rather than number as they're stored in MESSAGE_TYPES
+
+### 01 Nov 2021
+* Created FIT\BaseType class, added `size` to GlobalProfile::BASE_TYPES constant, and added access functions to GlobalProfileAccess
+* Temporary changes to handle new understanding of the potential for multiple values per field. Still need fix how FITCSVParser builds definition message objects so that the FITCSVWriter can work regardless of how the messages were created (from CSV or .fit).
 
 ### 31 Oct 2021
 * Started working through parsing all of the edge cases in a FIT file
@@ -187,3 +198,4 @@ Longer term list of things that need to be addressed
 * `\FIT\GlobalProfile::FIELD_TYPES` contain a list of values as an array where the key is the number and value is the member value (i.e.: 4 => 'activity'). This is perfect when given the number and the member value is needed, but inefficient when the member value is given and the number is needed (i.e.: I'm given 'activity' and I need to lookup the number 4). I think I will start referring to these as the raw_value and value as I believe this is what `python-fitparse` does and it seems to make sense. The question is this: should both value and raw_value always be stored or should only one be used and the other looked up as needed. If you only had to go from raw_value to value, lookups would be easy. Having to go the other way makes this more troublesome. For now, I'm going to add raw_value to the fields so that writing back to a FIT file doesn't require reverse translation.  
 * Learn about GitHub's built in project management features. I believe most of this file would be better placed within the "Projects" tab. A wiki will do for now.
 * There has to be a way to access the actual InputOption object after it's been created - if so, I should be able to automate more of setOptionInteractively(). 
+* Learn how to better use atom-autocomplete-php
