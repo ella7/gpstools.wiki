@@ -1,5 +1,11 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
+* Handle multiple values per field
+  * make base_type a class
+  * add size to base_type
+    * I'm struggling to come up with a solution I like for having a BaseType object rather than the array approach currently used. You can't define a constant as an array of objects. I think I'm going to leave the GlobalProfile class as is (just contains class constants) and the accessor class will be responsible for converting to objects.
+  * add functions to FIT\Field to get number of values
+  * update FITParser, FITCSVParser, and FITCSVWriter to leverage accordingly
 * Work through parsing all of the edge cases in a FIT file
   * see last work entry and pick up where left off
 
