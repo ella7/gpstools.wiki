@@ -17,7 +17,12 @@ Intent for a given working session. Intended to be very short term items.
 * Work through parsing all of the edge cases in a FIT file
   * see last work entry and pick up where left off
 
-* Future: 
+* Future:
+  * Create an AbstractFactory class and GPSTrackFactory and FITFileFactory that each inherit from this AbstractFactory
+    * The factory would have the following functions:
+       * buildFromPath() - takes the path, figures out the file type, checks to see if a valid version exists in cache and inits from .csv or .fit
+       * buildFromCSV() - gets the CSVParser service and makes the call to get the GPSTrack or FIT\File
+       * buildFromFIT() -                                  "
   * Should I split out the Code that creates GPSTracks from the code that works in more native FIT speak?
   * Split out the FitCSVTool controls from the FITCSVParser
   * Add tests for the existing functionality
