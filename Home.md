@@ -1,7 +1,5 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* update FITCSVParser so that it gets a complete DefinitionMessage when parsing the CSV file (rather than sparse version it creates today).
-* add setBaseType to Field and FieldType so that passing a base type array to this function will result in the creation of BaseType objects.
 * get rid of value and "number of empty feilds" tracking for FITCSVParser
 * create FieldType class
   * update how Field.type is used as a result
@@ -33,6 +31,10 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 
 ### 02 Nov 2021
 * Added ability to retrieve a field definition by message and field names rather than number as they're stored in MESSAGE_TYPES
+* Updated FITCSVParser so that it gets a complete DefinitionMessage when parsing the CSV file (rather than sparse version it was creating).
+* Got rid of original GlobalProfile class. Renamed GlobalProfile2 to GlobalProfile, but the whole class should only be accessed by the GlobalProfileAccess class except for testing.
+* added setType and setBaseType to FieldDefinition and FieldType so that passing a base type or field type array to this function will result in the creation of FieldType and BaseType objects. 
+* Need to abstract this and make it part of AutoSettablePropertiesTrait - see TODO list at the bottom of this doc.
 
 ### 01 Nov 2021
 * Created FIT\BaseType class, added `size` to GlobalProfile::BASE_TYPES constant, and added access functions to GlobalProfileAccess
@@ -208,3 +210,9 @@ Longer term list of things that need to be addressed
 * Learn about GitHub's built in project management features. I believe most of this file would be better placed within the "Projects" tab. A wiki will do for now.
 * There has to be a way to access the actual InputOption object after it's been created - if so, I should be able to automate more of setOptionInteractively(). 
 * Learn how to better use atom-autocomplete-php
+* Update AutoSettablePropertiesTrait such that properties that have an object type whose setter is passed an array, will first look to see if the object has the AutoSettablePropertiesTrait - if it does, it will create an object from the passed array and then set the property.
+    * Need to abstract this and make it part of AutoSettablePropertiesTrait
+  * You could ask the AutoSettableProperties class if the properties array is valid
+  * By default, the validator would look to see if any of the properties keys match any of the auto-settable properties
+  * You could also have a propertiesRequiredForAutoConstruction() and propertiesRequiredForAutoSetting() or something like that. Implementing classes could return a list of required properties for these two scenarios, but by default they return an empty list. 
+  * should probably have a default constructor for AutoSettableProperties
