@@ -1,14 +1,7 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* get rid of value and "number of empty feilds" tracking for FITCSVParser
-* create FieldType class
-  * update how Field.type is used as a result
-  * Field.type can be a FieldType or a BaseType. Perhaps they can use the same interface?
+* get rid of value (done) and "number of empty feilds" tracking for FITCSVParser
 * Handle multiple values per field
-  * make base_type a class
-  * add size to base_type
-    * I'm struggling to come up with a solution I like for having a BaseType object rather than the array approach currently used. You can't define a constant as an array of objects. I think I'm going to leave the GlobalProfile class as is (just contains class constants) and the accessor class will be responsible for converting to objects.
-  * add functions to FIT\Field to get number of values
   * update FITParser, FITCSVParser, and FITCSVWriter to leverage accordingly
 * Handle the "extra commas" issue for good - I believe the commas are a result of the following:
   * I think the FitCSVTool treats definition rows as though they have a number of fields equal to the largest number of fields for any record (data or definition) of that type in the file. If we can get and store that number for each record type, we can write the right number of extra commas to match what FitCSVTool does. 
@@ -28,6 +21,9 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 03 Nov 2021
+* Removed the idea of "raw_value" from Fields and FieldDefinitions for now. The property still exists on ReferenceFields, but has a different meaning. It may come back for Fields in DataMessages, but doesn't make sense for FieldDefinitions now that we understand how to calculate the size of the field from the number of values, or the number of values from the size of the field. 
 
 ### 02 Nov 2021
 * Added ability to retrieve a field definition by message and field names rather than number as they're stored in MESSAGE_TYPES
@@ -216,3 +212,4 @@ Longer term list of things that need to be addressed
   * By default, the validator would look to see if any of the properties keys match any of the auto-settable properties
   * You could also have a propertiesRequiredForAutoConstruction() and propertiesRequiredForAutoSetting() or something like that. Implementing classes could return a list of required properties for these two scenarios, but by default they return an empty list. 
   * should probably have a default constructor for AutoSettableProperties
+* Field.type can be a FieldType or a BaseType. Perhaps they can use the same interface? See notes in BaseTypeInterface.php
