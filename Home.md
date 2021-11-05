@@ -1,5 +1,6 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
+
 * get rid of value (done) and "number of empty feilds" tracking for FITCSVParser
 * Handle multiple values per field
   * update FITParser, FITCSVParser, and FITCSVWriter to leverage accordingly
@@ -21,6 +22,13 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 04 Nov 2021
+* FITCSVWriter now uses the Symfony Filesystem:dumpFile() method to write the CSV file. 
+* Moved a test output to the cache_dir
+* Handle subfields in FITParser - seems to be working, but was done quickly
+* Started to handle the scale factor. Ran into an issue where my tool writes a value of 23 but the java tool is writing 23.0. Not sure how to know when to include the decimal, particularly considering that this value has a base type of uint32. 
+
 
 ### 03 Nov 2021
 * Removed the idea of "raw_value" from Fields and FieldDefinitions for now. The property still exists on ReferenceFields, but has a different meaning. It may come back for Fields in DataMessages, but doesn't make sense for FieldDefinitions now that we understand how to calculate the size of the field from the number of values, or the number of values from the size of the field. 
