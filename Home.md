@@ -23,6 +23,11 @@ Intent for a given working session. Intended to be very short term items.
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
 
+### 05 Nov 2021
+* Fixed [issue #4](https://github.com/ella7/gpstools/issues/4) (floats with no fractional components were losing their ".0")
+* Moved scale and offset application into single function in FITParser. 
+* Added getValidFields to DataMessage so the FITCSVWriter can just write valid fields and ignore invalid.
+
 ### 04 Nov 2021
 * FITCSVWriter now uses the Symfony Filesystem:dumpFile() method to write the CSV file. 
 * Moved a test output to the cache_dir
