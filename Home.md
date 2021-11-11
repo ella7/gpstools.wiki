@@ -1,13 +1,12 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-
-* get rid of value (done) and "number of empty feilds" tracking for FITCSVParser
-* Handle multiple values per field
-  * update FITParser, FITCSVParser, and FITCSVWriter to leverage accordingly
-* Handle the "extra commas" issue for good - I believe the commas are a result of the following:
-  * I think the FitCSVTool treats definition rows as though they have a number of fields equal to the largest number of fields for any record (data or definition) of that type in the file. If we can get and store that number for each record type, we can write the right number of extra commas to match what FitCSVTool does. 
 * Work through parsing all of the edge cases in a FIT file
   * see last work entry and pick up where left off
+* After much poking around, it appears that if an expanded component has the same name/def_num as an existing field for the data message, the value of the expanded component should be added to the existing field rather than adding a new field. 
+* get rid of value (done) and "number of empty feilds" tracking for FITCSVParser
+* Handle the "extra commas" issue for good - I believe the commas are a result of the following:
+  * I think the FitCSVTool treats definition rows as though they have a number of fields equal to the largest number of fields for any record (data or definition) of that type in the file. If we can get and store that number for each record type, we can write the right number of extra commas to match what FitCSVTool does. 
+
 
 * Future:
   * Create an AbstractFactory class and GPSTrackFactory and FITFileFactory that each inherit from this AbstractFactory
@@ -22,6 +21,15 @@ Intent for a given working session. Intended to be very short term items.
 
 # Work Log
 Journal of sorts of the completed work. Typically a cut and paste with any additional detail from the Work Plan. Good place to capture any terminal commands that might not be remembered easily down the road.
+
+### 11 Nov 2021
+* Added handling for multi-value fields. The implementation right now feels a bit kludgey, but seems to be functional.
+* Updated FIT\DataMessage::getValidFields() to work with fields that don't a def_num
+* After much poking around, it appears that if an expanded component has the same name/def_num as an existing field for the data message, the value of the expanded component should be added to the existing field rather than adding a new field.
+
+### 06 Nov 2021
+* Added component expansion
+
 
 ### 05 Nov 2021
 * Fixed [issue #4](https://github.com/ella7/gpstools/issues/4) (floats with no fractional components were losing their ".0")
