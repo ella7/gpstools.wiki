@@ -1,12 +1,10 @@
 # Work Plan
 Intent for a given working session. Intended to be very short term items. 
-* Work through parsing all of the edge cases in a FIT file
-  * see last work entry and pick up where left off
-* After much poking around, it appears that if an expanded component has the same name/def_num as an existing field for the data message, the value of the expanded component should be added to the existing field rather than adding a new field. 
+* Install profiler (xdebug) and figure out why file parsing is so slow. 
+
 * get rid of value (done) and "number of empty feilds" tracking for FITCSVParser
 * Handle the "extra commas" issue for good - I believe the commas are a result of the following:
   * I think the FitCSVTool treats definition rows as though they have a number of fields equal to the largest number of fields for any record (data or definition) of that type in the file. If we can get and store that number for each record type, we can write the right number of extra commas to match what FitCSVTool does. 
-
 
 * Future:
   * Create an AbstractFactory class and GPSTrackFactory and FITFileFactory that each inherit from this AbstractFactory
@@ -26,6 +24,8 @@ Journal of sorts of the completed work. Typically a cut and paste with any addit
 * Added handling for multi-value fields. The implementation right now feels a bit kludgey, but seems to be functional.
 * Updated FIT\DataMessage::getValidFields() to work with fields that don't a def_num
 * After much poking around, it appears that if an expanded component has the same name/def_num as an existing field for the data message, the value of the expanded component should be added to the existing field rather than adding a new field.
+* If a field has an invalid value, don't expand any components
+* Now able to parse the entire Activity.fit file. 
 
 ### 06 Nov 2021
 * Added component expansion
